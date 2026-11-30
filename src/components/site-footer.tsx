@@ -1,4 +1,6 @@
+import Link from "next/link";
 import { InstagramLogo } from "@phosphor-icons/react/dist/ssr";
+import { ORGANIZADOR } from "@/lib/organizador";
 
 export function SiteFooter() {
   return (
@@ -21,6 +23,15 @@ export function SiteFooter() {
           <InstagramLogo size={18} weight="bold" />
           @protureducacional
         </a>
+      </div>
+      <div className="mx-auto mt-8 flex max-w-6xl flex-col gap-2 border-t border-protur-cream/10 px-6 pt-6 text-center text-xs text-protur-cream/50 md:flex-row md:items-center md:justify-between md:px-10 md:text-left">
+        <p>
+          Realização: {ORGANIZADOR.razaoSocial} · CNPJ {ORGANIZADOR.cnpj} · {ORGANIZADOR.endereco}
+        </p>
+        <p className="flex justify-center gap-4 md:justify-end">
+          <Link href="/privacidade" className="underline underline-offset-4 hover:text-protur-lime">Privacidade</Link>
+          <Link href="/termos" className="underline underline-offset-4 hover:text-protur-lime">Termos</Link>
+        </p>
       </div>
     </footer>
   );
